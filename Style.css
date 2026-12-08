@@ -1,0 +1,467 @@
+/* ==========================================================================
+   DBL TECH - REDESIGNED EXTERNAL STYLESHEET
+   Layout: Fixed Left Sidebar + Desktop Split Workspace (No Mobile Media Queries)
+   Theme: Crimson (#8B0023 / #B81D3A) & Peach (#FFDAB9 / #FFF2E6)
+   Fonts: Georgia (Headings) + Trebuchet MS (Body) + Consolas (Tech Tags)
+   Zero JavaScript
+   ========================================================================== */
+
+/* 1. Theme Palette & Typography Variables */
+:root {
+    --crimson-deep: #6B001B;
+    --crimson-primary: #8B0023;
+    --crimson-bright: #B81D3A;
+    --peach-primary: #FFDAB9;
+    --peach-soft: #FFF2E6;
+    --peach-warm: #F7C59F;
+    --ink-dark: #1C191A;
+    --ink-muted: #5C5255;
+    --surface-white: #FFFFFF;
+    --line-peach: #E5C1A7;
+
+    --font-heading: 'Georgia', 'Times New Roman', serif;
+    --font-body: 'Trebuchet MS', 'Lucida Grande', sans-serif;
+    --font-mono: 'Consolas', 'Courier New', monospace;
+}
+
+/* 2. Base Reset & Desktop-Only Enforcement */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--peach-soft);
+    color: var(--ink-dark);
+    line-height: 1.65;
+    min-width: 1180px; /* Desktop-Only Lock: No Phone UI */
+    display: flex;
+}
+
+/* 3. Fixed Left Sidebar Navigation (Replaces Top Navbar) */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: var(--crimson-deep);
+    color: var(--surface-white);
+    border-right: 5px solid var(--peach-primary);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 32px 22px;
+}
+
+.brand-box {
+    border-bottom: 1px solid rgba(255, 218, 185, 0.3);
+    padding-bottom: 20px;
+}
+
+.brand-logo {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--peach-primary);
+    text-decoration: none;
+    letter-spacing: 1px;
+    display: block;
+}
+
+.brand-logo span {
+    color: var(--surface-white);
+}
+
+.brand-tagline {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--peach-warm);
+    margin-top: 6px;
+    text-transform: uppercase;
+}
+
+.side-menu {
+    list-style: none;
+    margin-top: 25px;
+}
+
+.side-menu li {
+    margin-bottom: 10px;
+}
+
+.side-menu a {
+    display: block;
+    color: var(--peach-soft);
+    text-decoration: none;
+    padding: 11px 16px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: all 0.25s ease;
+}
+
+.side-menu a:hover,
+.side-menu a.active {
+    background-color: var(--peach-primary);
+    color: var(--crimson-deep);
+    padding-left: 22px;
+}
+
+.sidebar-footer {
+    font-size: 12px;
+    color: var(--peach-warm);
+    border-top: 1px solid rgba(255, 218, 185, 0.3);
+    padding-top: 15px;
+}
+
+/* 4. Main Desktop Content Wrapper */
+.workspace {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.content-area {
+    padding: 45px 55px;
+}
+
+/* 5. Top Utility Strip */
+.top-strip {
+    background-color: var(--peach-primary);
+    color: var(--crimson-deep);
+    padding: 12px 55px;
+    border-bottom: 2px solid var(--line-peach);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.mono-tag {
+    font-family: var(--font-mono);
+    background-color: var(--crimson-primary);
+    color: var(--peach-primary);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+/* 6. Pure-CSS Radio Tabbed Showcase (Zero JavaScript) */
+.showcase-panel {
+    background-color: var(--crimson-primary);
+    color: var(--surface-white);
+    border-radius: 14px;
+    padding: 40px;
+    margin-bottom: 45px;
+    border: 3px solid var(--peach-warm);
+    box-shadow: 0 10px 25px rgba(107, 0, 27, 0.15);
+}
+
+/* Hide actual radio circles */
+.showcase-panel input[type="radio"] {
+    display: none;
+}
+
+/* Style labels as pill tabs */
+.tab-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 218, 185, 0.3);
+    padding-bottom: 18px;
+}
+
+.tab-bar label {
+    background-color: var(--crimson-deep);
+    color: var(--peach-primary);
+    padding: 9px 20px;
+    border-radius: 20px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    cursor: pointer;
+    border: 1px solid var(--peach-primary);
+    transition: 0.25s;
+}
+
+.tab-bar label:hover {
+    background-color: var(--crimson-bright);
+}
+
+/* Highlight active tab label when corresponding radio is checked */
+#tab1:checked ~ .tab-bar label[for="tab1"],
+#tab2:checked ~ .tab-bar label[for="tab2"],
+#tab3:checked ~ .tab-bar label[for="tab3"] {
+    background-color: var(--peach-primary);
+    color: var(--crimson-deep);
+    font-weight: bold;
+}
+
+.tab-content {
+    display: none;
+}
+
+#tab1:checked ~ .panels #panel1,
+#tab2:checked ~ .panels #panel2,
+#tab3:checked ~ .panels #panel3 {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.showcase-panel h1 {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    color: var(--peach-primary);
+    line-height: 1.25;
+    margin-bottom: 15px;
+}
+
+.metric-box {
+    background-color: var(--peach-soft);
+    color: var(--crimson-deep);
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 6px solid var(--peach-warm);
+}
+
+.metric-box strong {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    display: block;
+    color: var(--crimson-primary);
+}
+
+/* 7. Inner Page Header Banner */
+.inner-header {
+    background-color: var(--surface-white);
+    border-left: 8px solid var(--crimson-primary);
+    border-bottom: 2px solid var(--line-peach);
+    padding: 30px 35px;
+    border-radius: 8px;
+    margin-bottom: 35px;
+}
+
+.inner-header h1 {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    color: var(--crimson-deep);
+    margin-bottom: 6px;
+}
+
+/* 8. Section Headings & Buttons */
+.heading-bar {
+    margin-bottom: 25px;
+}
+
+.heading-bar h2 {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    color: var(--crimson-primary);
+}
+
+.heading-bar p {
+    color: var(--ink-muted);
+    font-size: 15px;
+}
+
+.btn-pill {
+    display: inline-block;
+    background-color: var(--peach-primary);
+    color: var(--crimson-deep);
+    padding: 11px 26px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid var(--peach-primary);
+    margin-top: 15px;
+    transition: 0.25s;
+    cursor: pointer;
+}
+
+.btn-pill:hover {
+    background-color: transparent;
+    color: var(--peach-primary);
+}
+
+.btn-crimson-pill {
+    background-color: var(--crimson-primary);
+    color: var(--surface-white);
+    border-color: var(--crimson-primary);
+}
+
+.btn-crimson-pill:hover {
+    background-color: var(--crimson-deep);
+    color: var(--peach-primary);
+}
+
+/* 9. Asymmetric Split Layouts & Horizontal Feature Strips */
+.split-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.feature-strip {
+    background-color: var(--surface-white);
+    border: 1px solid var(--line-peach);
+    border-radius: 10px;
+    padding: 25px 30px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 25px;
+    align-items: center;
+    transition: border-color 0.25s ease;
+}
+
+.feature-strip:hover {
+    border-color: var(--crimson-primary);
+    background-color: #FFFDFB;
+}
+
+.strip-label {
+    background-color: var(--peach-primary);
+    color: var(--crimson-deep);
+    padding: 16px;
+    border-radius: 8px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.feature-strip h3 {
+    font-family: var(--font-heading);
+    color: var(--crimson-primary);
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.panel-card {
+    background-color: var(--surface-white);
+    border: 1px solid var(--line-peach);
+    border-radius: 10px;
+    padding: 28px;
+}
+
+.panel-card h3 {
+    font-family: var(--font-heading);
+    color: var(--crimson-deep);
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+
+/* 10. Clean Data Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--surface-white);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 35px;
+    border: 1px solid var(--line-peach);
+}
+
+th {
+    background-color: var(--crimson-deep);
+    color: var(--peach-primary);
+    font-family: var(--font-heading);
+    text-align: left;
+    padding: 14px 18px;
+}
+
+td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--line-peach);
+}
+
+tr:nth-child(even) {
+    background-color: var(--peach-soft);
+}
+
+/* 11. HTML5 Native Accordion (Details/Summary) */
+details {
+    background-color: var(--surface-white);
+    border: 1px solid var(--line-peach);
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-bottom: 12px;
+}
+
+summary {
+    font-family: var(--font-heading);
+    font-weight: bold;
+    color: var(--crimson-primary);
+    font-size: 17px;
+    cursor: pointer;
+}
+
+details p {
+    margin-top: 10px;
+    color: var(--ink-dark);
+}
+
+/* 12. Forms */
+.form-field {
+    margin-bottom: 18px;
+}
+
+.form-field label {
+    display: block;
+    font-weight: bold;
+    color: var(--crimson-deep);
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--line-peach);
+    border-radius: 6px;
+    background-color: var(--peach-soft);
+    font-family: var(--font-body);
+    font-size: 15px;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: none;
+    border-color: var(--crimson-primary);
+    background-color: var(--surface-white);
+}
+
+/* 13. Workspace Footer */
+footer {
+    background-color: var(--crimson-primary);
+    color: var(--peach-soft);
+    padding: 25px 55px;
+    border-top: 4px solid var(--peach-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+footer a {
+    color: var(--peach-primary);
+    text-decoration: none;
+    margin-left: 18px;
+    font-weight: bold;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
